@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: telegram-bot-box
+  cloud:
+    openfeign:
+      client:
+        config:
+          nobitexClient:
+            connect-timeout: 5000
+            read-timeout: 5000
+telegram:
+  bot:
+    username: NobitexNavBot
+    token: ${TELEGRAM_BOT_TOKEN:}
+    manager-ids: ${TELEGRAM_MANAGER_IDS:${TELEGRAM_MANAGER_ID:}}
+nobitex:
+  base-url: https://apiv2.nobitex.ir
+  currency: usdt
+logging:
+  level:
+    org.telegram.telegrambots: TRACE
+server:
+  port: 0
